@@ -2,35 +2,35 @@
 \contentsline {chapter}{\numberline {1}Introdução}{7}{chapter.1}%
 \contentsline {chapter}{\numberline {2}Definição do Sistema}{8}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Contextualização}{8}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Motivação e Objetivos do Trabalho}{8}{section.2.2}%
-\contentsline {section}{\numberline {2.3}Análise da Viabilidade do Processo}{8}{section.2.3}%
-\contentsline {section}{\numberline {2.4}Recursos e Equipa de Trabalho}{8}{section.2.4}%
-\contentsline {section}{\numberline {2.5}Plano de Execução do Projeto}{8}{section.2.5}%
-\contentsline {chapter}{\numberline {3}Definição de Requisitos}{9}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Método de Levantamento de Requisitos}{9}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Organização dos Requisitos Levantados}{9}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Análise e Validação Geral dos Requisitos}{9}{section.3.3}%
-\contentsline {chapter}{\numberline {4}Modelação Conceptual}{10}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Apresentação da Abordagem de Modelação Realizada}{10}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Identificação e Caracterização das Entidades}{10}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Identificação e Caracterização dos Relacionamentos}{10}{section.4.3}%
-\contentsline {section}{\numberline {4.4}Identificação e Caracterização dos Atributos}{10}{section.4.4}%
-\contentsline {section}{\numberline {4.5}Apresentação e Explicação do Diagrama ER Produzido}{11}{section.4.5}%
-\contentsline {chapter}{\numberline {5}Modelação Lógica}{12}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Construção e Validação do Modelo de Dados Lógico}{12}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Apresentação e Explicação do Modelo Lógico Produzido}{12}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Normalização de Dados}{12}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Validação do Modelo com Interrogações do Utilizador}{12}{section.5.4}%
-\contentsline {chapter}{\numberline {6}Implementação Física}{13}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Apresentação e Explicação da Base de Dados Implementada}{13}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Criação de Utilizadores da Base de Dados}{13}{section.6.2}%
-\contentsline {section}{\numberline {6.3}Povoamento da Base de Dados}{13}{section.6.3}%
-\contentsline {section}{\numberline {6.4}Cálculo do Espaço da Base de Dados}{13}{section.6.4}%
-\contentsline {section}{\numberline {6.5}Definição e Caracterização de Vistas de Utilização em SQL}{13}{section.6.5}%
-\contentsline {section}{\numberline {6.6}Tradução das Interrogações do Utilizador para SQL}{14}{section.6.6}%
-\contentsline {section}{\numberline {6.7}Indexação do Sistema de Dados}{14}{section.6.7}%
-\contentsline {section}{\numberline {6.8}Implementação de Procedimentos, Funções e Gatilhos}{14}{section.6.8}%
-\contentsline {chapter}{\numberline {7}Conclusões e Trabalho Futuro}{15}{chapter.7}%
-\contentsline {chapter}{Bibliografia}{16}{chapter*.5}%
-\contentsline {chapter}{Lista de Siglas e Acrónimos}{17}{chapter*.6}%
-\contentsline {chapter}{Anexos}{18}{chapter*.7}%
+\contentsline {section}{\numberline {2.2}Motivação e Objetivos do Trabalho}{9}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Análise da Viabilidade do Processo}{10}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Recursos e Equipa de Trabalho}{10}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Plano de Execução do Projeto}{10}{section.2.5}%
+\contentsline {chapter}{\numberline {3}Definição de Requisitos}{11}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Método de Levantamento de Requisitos}{11}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Organização dos Requisitos Levantados}{11}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Análise e Validação Geral dos Requisitos}{11}{section.3.3}%
+\contentsline {chapter}{\numberline {4}Modelação Conceptual}{12}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Apresentação da Abordagem de Modelação Realizada}{12}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Identificação e Caracterização das Entidades}{12}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Identificação e Caracterização dos Relacionamentos}{12}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Identificação e Caracterização dos Atributos}{12}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Apresentação e Explicação do Diagrama ER Produzido}{13}{section.4.5}%
+\contentsline {chapter}{\numberline {5}Modelação Lógica}{14}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Construção e Validação do Modelo de Dados Lógico}{14}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Apresentação e Explicação do Modelo Lógico Produzido}{14}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Normalização de Dados}{14}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Validação do Modelo com Interrogações do Utilizador}{14}{section.5.4}%
+\contentsline {chapter}{\numberline {6}Implementação Física}{15}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Apresentação e Explicação da Base de Dados Implementada}{15}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Criação de Utilizadores da Base de Dados}{15}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Povoamento da Base de Dados}{15}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Cálculo do Espaço da Base de Dados}{15}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Definição e Caracterização de Vistas de Utilização em SQL}{15}{section.6.5}%
+\contentsline {section}{\numberline {6.6}Tradução das Interrogações do Utilizador para SQL}{16}{section.6.6}%
+\contentsline {section}{\numberline {6.7}Indexação do Sistema de Dados}{16}{section.6.7}%
+\contentsline {section}{\numberline {6.8}Implementação de Procedimentos, Funções e Gatilhos}{16}{section.6.8}%
+\contentsline {chapter}{\numberline {7}Conclusões e Trabalho Futuro}{17}{chapter.7}%
+\contentsline {chapter}{Bibliografia}{18}{chapter*.5}%
+\contentsline {chapter}{Lista de Siglas e Acrónimos}{19}{chapter*.6}%
+\contentsline {chapter}{Anexos}{20}{chapter*.7}%
