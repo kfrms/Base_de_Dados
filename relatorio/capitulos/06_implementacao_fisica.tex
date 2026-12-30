@@ -1,0 +1,70 @@
+% =============================================================================
+%  6. Implementação Física
+% =============================================================================
+\chapter{Implementação Física}
+\label{cap:implementacao-fisica}
+
+\section{Apresentação e Explicação da Base de Dados Implementada}
+\begin{instrucoes}
+[Apresentação do processo de implementação física da base de dados, expondo
+e justificando a forma como criaram cada uma das tabelas do esquema lógico.]
+\end{instrucoes}
+
+% Exemplo de excerto de código SQL:
+% \begin{lstlisting}[style=sql, caption={Criação da tabela Cliente.}, label={lst:cliente}]
+% CREATE TABLE IF NOT EXISTS Cliente (
+%   id     INT          NOT NULL AUTO_INCREMENT,
+%   nome   VARCHAR(75)  NOT NULL,
+%   email  VARCHAR(100) NULL,
+%   PRIMARY KEY (id)
+% ) ENGINE = InnoDB;
+% \end{lstlisting}
+% Para incluir um ficheiro .sql completo:
+% \lstinputlisting[style=sql, caption={Script de criação.}]{sql/criacao.sql}
+
+\section{Criação de Utilizadores da Base de Dados}
+\begin{instrucoes}
+[Definição dos utilizadores e respetivos privilégios de acesso. Considerar os
+utilizadores referidos na primeira parte do trabalho.]
+\end{instrucoes}
+
+\section{Povoamento da Base de Dados}
+\begin{instrucoes}
+[Descrição do processo de povoamento da base de dados. Considerar apenas a
+inserção de \enquote{meia-dúzia} de registos por tabela.]
+\end{instrucoes}
+
+\section{Cálculo do Espaço da Base de Dados}
+\begin{instrucoes}
+[Cálculo do espaço inicial ocupado (1 registo por tabela) e da taxa de
+crescimento anual estimada, assumindo valores que considerem adequados para o
+vosso caso de aplicação. Devem ter em atenção o tipo de dados dos vários
+atributos das tabelas e o espaço que o MySQL reserva para cada um deles.
+Sugere-se a utilização de uma folha de cálculo para realizarem este cálculo.]
+\end{instrucoes}
+
+\section{Definição e Caracterização de Vistas de Utilização em SQL}
+\begin{instrucoes}
+[Definição e justificação de um conjunto de vistas SQL (VIEW) que considerem
+necessárias ou úteis para a realização de algumas das consultas dos
+utilizadores da base de dados implementada.]
+\end{instrucoes}
+
+\section{Tradução das Interrogações do Utilizador para SQL}
+\begin{instrucoes}
+[Tradução das interrogações do utilizador para instruções SQL.]
+\end{instrucoes}
+
+\section{Indexação do Sistema de Dados}
+\begin{instrucoes}
+[Apresentação de eventuais razões para definir um conjunto de índices sobre
+uma ou mais tabelas da base de dados criada. Definição e justificação dos
+índices criados.]
+\end{instrucoes}
+
+\section{Implementação de Procedimentos, Funções e Gatilhos}
+\begin{instrucoes}
+[Descrição dos procedimentos, funções e gatilhos implementados. Apresentar a
+razão da sua criação e explicar o seu funcionamento. Um dos exemplos criados
+deverá incluir um caso concreto de aplicação de transações.]
+\end{instrucoes}

@@ -1,0 +1,187 @@
+% =============================================================================
+%  Relatório do Trabalho Prático — Bases de Dados 2026/2027
+%  Licenciatura em Engenharia Informática — Universidade do Minho
+%
+%  Compilação recomendada (ver README.md):
+%     pdflatex main  ->  biber main  ->  pdflatex main  ->  pdflatex main
+%  ou simplesmente:  latexmk -pdf main.tex
+%  Também compila com XeLaTeX/LuaLaTeX (usa a fonte NewsGotT se instalada).
+% =============================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+% -----------------------------------------------------------------------------
+%  Dados do relatório — PREENCHER
+% -----------------------------------------------------------------------------
+\newcommand{\temasistema}{[Tema do Sistema]}
+\newcommand{\numerogrupo}{8}
+\newcommand{\datarelatorio}{[Mês] de [Ano]}
+\newcommand{\anoletivo}{2026/2027}
+
+% -----------------------------------------------------------------------------
+%  Fontes e língua
+% -----------------------------------------------------------------------------
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{tgheros}              
+  \renewcommand{\familydefault}{\sfdefault}
+\else
+  \usepackage{fontspec}
+    \setmainfont[
+    Path = ./fonts/,
+    Extension = .ttf,
+    UprightFont = NewsGotT,
+    BoldFont = NewsGotT-Bold,
+    ItalicFont = NewsGotT-Italic
+  ]{NewsGotT}
+\fi
+\usepackage[portuguese]{babel}
+\usepackage{csquotes}
+\usepackage{microtype}
+
+% -----------------------------------------------------------------------------
+%  Página, cores e cabeçalhos
+% -----------------------------------------------------------------------------
+\usepackage[a4paper,margin=2.54cm,headheight=15pt,headsep=0.8cm,footskip=1.25cm]{geometry}
+\usepackage[table]{xcolor}
+\definecolor{umvermelho}{HTML}{A11B1C}
+\definecolor{umlaranja}{HTML}{E16D01}
+\definecolor{titulo}{HTML}{000000}
+\definecolor{cinzento}{HTML}{808080}
+
+\usepackage{fancyhdr}
+\newcommand{\cabecalhorelatorio}{%
+  \fancyhf{}%
+  \fancyhead[R]{\footnotesize\color{cinzento}Bases de Dados — \anoletivo}%
+  \fancyfoot[C]{\footnotesize\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+\fancypagestyle{relatorio}{\cabecalhorelatorio}
+% As páginas de início de capítulo usam o estilo "plain": igualar ao restante
+\fancypagestyle{plain}{\cabecalhorelatorio}
+\pagestyle{relatorio}
+
+% -----------------------------------------------------------------------------
+%  Títulos (Título 1: 16pt, negrito, vermelho; Título 2: 13pt, negrito)
+% -----------------------------------------------------------------------------
+\usepackage{titlesec}
+\titleformat{\chapter}[hang]
+  {\bfseries\fontsize{16}{20}\selectfont\color{titulo}}
+  {\thechapter.}{0.6em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+\titleformat{\section}
+  {\bfseries\fontsize{13}{16}\selectfont}
+  {\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{18pt}{10pt}
+\titleformat{\subsection}
+  {\bfseries\normalsize}
+  {\thesubsection}{0.6em}{}
+
+\setcounter{tocdepth}{1}       % Índice: capítulos e secções
+\setcounter{secnumdepth}{2}
+
+% -----------------------------------------------------------------------------
+%  Texto: justificado, espaçamento 1,5, 10pt entre parágrafos
+% -----------------------------------------------------------------------------
+\usepackage{setspace}
+\setstretch{1.5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{10pt}
+
+% Instruções do template (itálico, cinzento, avançado) — apagar ao escrever
+\newenvironment{instrucoes}
+  {\par\begingroup\leftskip=0.635cm\itshape\color{cinzento}}
+  {\par\endgroup}
+
+% -----------------------------------------------------------------------------
+%  Figuras, tabelas, código SQL
+% -----------------------------------------------------------------------------
+\usepackage{graphicx}
+\graphicspath{{imagens/}}
+\usepackage{booktabs}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+\usepackage{listings}
+\lstdefinestyle{sql}{
+  language=SQL,
+  basicstyle=\ttfamily\footnotesize\setstretch{1},
+  keywordstyle=\bfseries\color{umvermelho},
+  commentstyle=\itshape\color{cinzento},
+  stringstyle=\color{umlaranja!80!black},
+  morekeywords={REFERENCES,ENGINE,AUTO_INCREMENT,IF,EXISTS,USE,
+                DELIMITER,TRIGGER,PROCEDURE,FUNCTION,BEGIN,END,
+                RETURNS,DETERMINISTIC,VIEW,INDEX,GRANT,USER,IDENTIFIED},
+  frame=single, rulecolor=\color{cinzento!50},
+  breaklines=true, showstringspaces=false,
+  numbers=left, numberstyle=\tiny\color{cinzento},
+  extendedchars=true, inputencoding=utf8,
+  literate={á}{{\'a}}1 {à}{{\`a}}1 {â}{{\^a}}1 {ã}{{\~a}}1
+           {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1 {ó}{{\'o}}1
+           {ô}{{\^o}}1 {õ}{{\~o}}1 {ú}{{\'u}}1 {ç}{{\c c}}1
+           {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1
+           {Ú}{{\'U}}1 {Ç}{{\c C}}1 {Ã}{{\~A}}1 {Õ}{{\~O}}1
+}
+\renewcommand{\lstlistingname}{Excerto}
+\renewcommand{\lstlistlistingname}{Índice de Excertos de Código}
+
+% -----------------------------------------------------------------------------
+%  Bibliografia (APA — https://guias.sdum.uminho.pt/apa)
+% -----------------------------------------------------------------------------
+\usepackage[backend=biber,style=apa]{biblatex}
+\addbibresource{bibliografia.bib}
+
+% -----------------------------------------------------------------------------
+%  Nomes em português
+% -----------------------------------------------------------------------------
+\addto\captionsportuguese{%
+  \renewcommand{\contentsname}{Índice}%
+  \renewcommand{\listfigurename}{Índice de Figuras}%
+  \renewcommand{\listtablename}{Índice de Tabelas}%
+  \renewcommand{\bibname}{Bibliografia}%
+  \renewcommand{\figurename}{Figura}%
+  \renewcommand{\tablename}{Tabela}%
+}
+
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Relatório do Trabalho Prático — Bases de Dados \anoletivo}}
+
+% =============================================================================
+\begin{document}
+
+\include{capitulos/00_capa}
+
+% --- Resumo e índices ---------------------------------------------------------
+\include{capitulos/00_resumo}
+
+\tableofcontents
+\listoffigures
+\listoftables
+% \lstlistoflistings   % descomentar para listar os excertos de código SQL
+
+% --- Corpo do relatório -------------------------------------------------------
+\include{capitulos/01_introducao}
+\include{capitulos/02_definicao_sistema}
+\include{capitulos/03_definicao_requisitos}
+\include{capitulos/04_modelacao_conceptual}
+\include{capitulos/05_modelacao_logica}
+\include{capitulos/06_implementacao_fisica}
+\include{capitulos/07_conclusoes}
+
+% --- Elementos finais ---------------------------------------------------------
+\chapter*{Bibliografia}
+\addcontentsline{toc}{chapter}{Bibliografia}
+\begin{instrucoes}
+[Listagem das referências bibliográficas utilizadas, de acordo com o sistema
+de referenciação APA (\url{https://guias.sdum.uminho.pt/apa}).]
+\end{instrucoes}
+\printbibliography[heading=none]
+
+\include{capitulos/08_siglas}
+\include{capitulos/09_anexos}
+
+\end{document}

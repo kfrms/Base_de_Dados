@@ -1,0 +1,52 @@
+% =============================================================================
+%  Capa — editar os dados do grupo; o tema e a data definem-se em main.tex
+% =============================================================================
+\thispagestyle{empty}
+
+% Barras verticais vermelha e laranja na margem esquerda
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[umvermelho] (current page.north west) rectangle
+       ([xshift=0.78cm]current page.south west);
+  \fill[umlaranja] ([xshift=0.68cm]current page.north west) rectangle
+       ([xshift=0.98cm]current page.south west);
+\end{tikzpicture}
+
+\begin{center}
+\setstretch{1}
+\setlength{\parskip}{0pt}
+
+\includegraphics[width=4.84cm]{logo-uminho-eng}
+
+\vspace{1.2cm}
+
+{\fontsize{14}{17}\selectfont Licenciatura em Engenharia Informática\par}
+\vspace{6pt}
+{\fontsize{14}{17}\selectfont\bfseries Unidade Curricular de Bases de Dados\par}
+\vspace{10pt}
+2º Ano — 1º Semestre\par
+\vspace{10pt}
+Ano Letivo de \anoletivo\par
+
+\vspace{2cm}
+
+{\fontsize{17}{21}\selectfont\bfseries Relatório do Trabalho Prático\par}
+\vspace{10pt}
+{\fontsize{13}{16}\selectfont Conceção e Implementação de um Sistema de Bases de Dados Relacional\par}
+\vspace{10pt}
+{\itshape\color{cinzento}\temasistema\par}
+
+\vspace{2cm}
+
+{\bfseries Grupo \numerogrupo\par}
+\vspace{10pt}
+{\fontsize{11}{14}\selectfont
+[Karen Martins] — [A113225]\par\vspace{5pt}
+[Maria Leonor Costa] — [A115509]\par\vspace{5pt}
+[Afonso Correia] — [A115297]\par\vspace{5pt}
+[Mateus Neves] — [A114118]\par\vspace{5pt}
+[Gonçalo Oliveira] — [A115729]\par}
+
+\vfill
+
+{\fontsize{11}{14}\selectfont Braga, \datarelatorio\par}
+\end{center}
