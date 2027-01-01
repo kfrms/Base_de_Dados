@@ -91,9 +91,162 @@ Os relacionamentos nasceram das ligações descritas nos requisitos de descriç�
 \section{Identificação e Caracterização dos Atributos}
 Os atributos foram identificados a partir do diagrama revisto e da documentação conceptual. Para cada um indicam-se o tipo e o tamanho, se aceita valor nulo (S) ou não (N) e uma observação. Os tipos e tamanhos seguem a documentação conceptual. Quando o atributo não existia nela (custo, nível de triagem e outros), o tipo é uma proposta nossa e está marcado com "proposto". Todas as entidades têm um id como chave primária. Há um atributo composto, a Morada do Dono.
 
+\begin{center}
+  \textbf{Tabela 9:}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|p{2.7cm}|p{2.5cm}|p{2.1cm}|p{0.8cm}|p{4.8cm}|}
+    \hline
+    \textbf{Entidade / Relacionamento} & \textbf{Atributo} & \textbf{Tipo e tamanho} & \textbf{Nulo} & \textbf{Observações} \\
+    \hline
+    Dono & NIF & Int(9) & N & Chave primária. \\
+    \hline
+     & Nome & VarChar(200) & N & \\
+    \hline
+     & Email & VarChar(50) & N & \\
+    \hline
+     & Tel & VarChar(20) & N & Multivalorado \\
+    \hline
+     & Morada & Composto & N & Município, Cod\_postal e Freguesia. \\
+    \hline
+     & Município & VarChar(100) & N & \\
+    \hline
+     & Cod\_postal & Int(7) & N & \\
+    \hline
+     & Freguesia & VarChar(100) & N & \\
+    \hline
+    Animal & cod\_microchip & Varchar(15) & N & Único (RC6). Chave primária. Atribuído na admissão \\
+    \hline
+     & nome & VarChar(50) & S & \\
+    \hline
+     & data\_nasc & Date & S & \\
+    \hline
+     & especie & VarChar(100) & N & \\
+    \hline
+     & raca & VarChar(100) & N & \\
+    \hline
+     & peso & Decimal(7,3) & N & \\
+    \hline
+     & alergias & VarChar(100) & S & Consultadas antes de administrar medicamentos (RM6). \\
+    \hline
+     & sexo & Varchar(1) & N & Macho/Fêmea \\
+    \hline
+    Episódio de emergência & id & Int & N & Chave primária. \\
+    \hline
+     & nivel\_triagem & VarChar(100) & N & Proposto. Por exemplo vermelho ou verde. \\
+    \hline
+  \end{tabular}
+\end{center}
+
+
+\begin{center}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|p{2.7cm}|p{2.5cm}|p{2.1cm}|p{0.8cm}|p{4.8cm}|}
+    \hline
+    \textbf{Entidade / Relacionamento} & \textbf{Atributo} & \textbf{Tipo e tamanho} & \textbf{Nulo} & \textbf{Observações} \\
+    \hline
+     & data\_entrada & DateTime & N & \\
+    \hline
+     & data\_saida & DateTime & S & Só fica preenchida quando o animal sai. \\
+    \hline
+     & custo & Decimal(8,2) & S & Só é definido depois de todas as intervenções necessárias. \\
+    \hline
+     & motivo & VarChar(500) & S & Chamava-se Descrição na documentação conceptual. \\
+    \hline
+    Funcionário & id & Int & N & Chave primária. Proposto. \\
+    \hline
+     & nome & VarChar(100) & N & Proposto. \\
+    \hline
+     & especialidade & VarChar(100) & S & \\
+    \hline
+     & categoria & VarChar(100) & N & Ex: Enfermeiro ou médico ou funcionário da limpeza. \\
+    \hline
+    Ferramentas & id & Int & N & Chave primária. \\
+    \hline
+     & validade & Date & S & \\
+    \hline
+     & nome & VarChar(100) & N & \\
+    \hline
+     & custo & Decimal(8,2) & N & \\
+    \hline
+     & estado & VarChar(100) & N & \\
+    \hline
+    Medicamentos & id & Int & N & Chave primária. \\
+    \hline
+     & dose & VarChar(100) & N & \\
+    \hline
+     & data\_hora & Date/Time & N & \\
+    \hline
+     & via & VarChar(100) & N & Por exemplo, oral ou injeção. \\
+    \hline
+     & validade & Date & N & Usada para listar o material a expirar (RM8). \\
+    \hline
+     & nome & VarChar(100) & N & \\
+    \hline
+     & custo & Decimal(8,2) & N & Proposto. \\
+    \hline
+    Procedimento & id & Int & N & Chave primária. \\
+    \hline
+  \end{tabular}
+\end{center}
+
+
+\begin{center}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|p{2.7cm}|p{2.5cm}|p{2.1cm}|p{0.8cm}|p{4.8cm}|}
+    \hline
+    \textbf{Entidade / Relacionamento} & \textbf{Atributo} & \textbf{Tipo e tamanho} & \textbf{Nulo} & \textbf{Observações} \\
+    \hline
+     & designação & VarChar(50) & N & \\
+    \hline
+     & tipologia & VarChar(100) & N & \\
+    \hline
+     & custo & Decimal(8,2) & N & Proposto. \\
+    \hline
+    Intervenção & Id & Int & N & Chave Primária \\
+    \hline
+     & Data & Date & N & \\
+    \hline
+     & Tipo & Varchar(50) & N & \\
+    \hline
+     & Descrição & Varchar(500) & N & \\
+    \hline
+     & Resultado & Varchar(50) & S & \\
+    \hline
+    usa-se & dose & VarChar(100) & N & \\
+    \hline
+     & data\_hora & Date/Time & N & \\
+    \hline
+    intervém & tempo & Decimal(3,1) & N & Duração da participação (em horas). \\
+    \hline
+     & custo & Decimal(8,2) & N & \\
+    \hline
+  \end{tabular}
+\end{center}
+
+
 \section{Apresentação e Explicação do Diagrama ER Produzido}
-\begin{instrucoes}
-[Apresentação do diagrama concetual produzido. Explicação do seu processo de
-construção, tendo em conta as entidades e os relacionamentos identificados
-anteriormente, bem com as suas caracterizações em termos de atributos.]
-\end{instrucoes}
+O Diagrama entidade-relacionamento apresentado traduz os requisitos de dados levantados anteriormente para o Hospital Veterinário Santos, servindo de base conceptual para a posterior  conversão para modelo lógico. A sua elaboração baseou-se na identificação de oito entidades fundamentais identificadas pelos seus respectivos atributos e dos seis relacionamentos que definem as normas de negócio entre elas. 
+
+\textbf{Relacionamentos e cardinalidade}
+ 
+Dono (0,1) – possui – (1,n) Animal: Um dono pode possuir vários animais, enquanto cada animal pode no máximo estar associado a um dono.
+ 
+Animal (1,1) – possui – (0,n) Episódio de Emergência : Um animal pode registrar zero ou mais episódios de emergência ao longo do tempo, mas cada episódio de emergência só pode estar associado a um e um só animal.
+ 
+Episódio de Emergência (1,1) – possui – (1,n) Intervenção : Um episódio de emergência é composto por uma ou mais intervenções, mas uma intervenção só pode pertencer a um episódio de emergência.
+ 
+Intervenção (0,n) – usa-se – (0,n) Medicamento : Uma Intervenção pode requerer a administração de zero ou mais medicamentos, e um medicamento pode ser administrado em zero ou mais intervenções. Os atributos ‘Dose’ e ‘Data/hora’  pertencem diretamente ao relacionamento, uma vez que registram os detalhes de cada administração específica.
+ 
+Intervenção (0,n) – usa-se – (0,n) Ferramenta : Uma intervenção pode utilizar zero ou várias ferramentas, e uma mesma ferramenta pode ser utilizada em zero ou várias intervenções.
+ 
+Intervenção (0,n) – intervém – (1,n) Funcionário : Numa intervenção participam um ou mais funcionários, e um funcionário pode intervir em zero ou mais intervenções. Este relacionamento possui os atributos próprios ‘Tempo’, ‘Função’ e ‘Custo’, pois dependem da participação concreta de cada colaborador em cada ato clínico. 
+ 
+Intervenção (0,n) – tem – (1,1) Procedimento : Um procedimento pode ser aplicado em zero ou mais intervenções, enquanto que em cada intervenção corresponde obrigatoriamente a um único procedimento do catálogo.
+
+\includegraphics[width=\textwidth]{BD_projeto_md_conceptual.png}

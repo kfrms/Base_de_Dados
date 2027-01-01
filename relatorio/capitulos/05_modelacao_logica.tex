@@ -5,34 +5,140 @@
 \label{cap:modelacao-logica}
 
 \section{Construção e Validação do Modelo de Dados Lógico}
-\begin{instrucoes}
-[Descrição do processo de construção e validação do modelo lógico, com
-referência à ferramenta adotada.]
-\end{instrucoes}
+O modelo lógico foi gerado no brModelo a partir do diagrama ER validado anteriormente, aplicando as regras de mapeamento relacional, cada entidade originou uma tabela, o atributo composto ‘Morada’ foi decomposto e o multivalor ‘dono\_telf(1,n)’ passou a uma tabela própria. Os relacionamentos 1:N migraram a chave primária do lado (1,1) ou (0,1) como chave estrangeira para o lado (0,n) ou (1,n). E os relacionamentos com cardinalidade muitos para muitos geraram tabelas associativas com chave primária de ambas as entidades em análise. 
+
+O esquema resultante(5.2) foi validado quanto à atomicidade dos dados, ausência de redundâncias, integridades referenciais e suporte a todos os requisitos de manipulação (RM1-RM10) e controlo (RC1-RC8).
+
 
 \section{Apresentação e Explicação do Modelo Lógico Produzido}
-\begin{instrucoes}
-[Apresentação do esquema relacional final, com explicação de cada tabela.]
 
-Apresentação do processo de conversão realizado, expondo e justificando a
-origem de cada uma das tabelas que foram criadas. Apresentação do modelo
-lógico produzido.
-\end{instrucoes}
+\includegraphics[width=\textwidth]{BD_projeto_md_logico.png}
 
 \section{Normalização de Dados}
-\begin{instrucoes}
-[Explicação da normalização aplicada ao modelo lógico.]
-\end{instrucoes}
+
+\underline{Atributos Derivados são removidos + Atributos simples presentes nos atributos compostos}
+
+\textbf{1.Dono}(NIF\_Dono, Nome, Email, Freguesia, Cod\_postal, Municipio)
+Chave Primária - NIF\_Dono
+
+\underline{(Atributo Multivalorado -> Tabela com PK do Dono)}
+
+\textbf{2.Telefone}(NIF\_Dono, Nr\_Telefone)
+Chave Primária - NIF\_Dono, Nr\_Telefone
+Chave Estrangeira - NIF\_Dono referencia Dono(NIF\_Dono).
+
+Dono pode ter 1 a N (Não admite Null) animais e cada animal pode ter 0 ou 1 (Admite Null) Dono.
+
+\underline{Relação de um para muitos -> entidade do lado 1 vira entidade “pai” (Dono) e entidade do}\\
+\underline{lado N vira entidade filho (Animal) e deve possuir PK da entidade Pai}
+
+\textbf{3.Animal}(Cod\_microchip, Nome, Sexo, Data\_nascimento, Especie, Raca, Peso, Alergia, Nif\_dono)
+Chave Primária - Animal\_Cod\_microchip
+Chave Estrangeira - NIF\_Dono referencia Dono(NIF\_dono).
+
+
+Animal pode ter 0 a N (Admite Null)  episódios de emergência e cada episódio de emergência pode ter apenas 1 animal (Não admite Null) . 
+
+\underline{(Relação de um para muitos -> entidade do lado 1 vira entidade “pai” (Animal) e}
+
+\underline{entidade do lado N vira entidade filho (Ep\_emergencia) e deve possuir PK da entidade Pai)}
+
+\textbf{4.Emergencia}(ID\_Emergencia, Nivel\_triagem, Data\_entrada, Data\_saida, Motivo, Custo, Cod\_microchip)
+Chave Primária: ID\_Emergencia
+Chave Estrangeira: Cod\_microchip referencia Animal(Cod\_microchip)
+
+
+Cada episódio de emergência possui 0 a N (Admite Null)  intervenções e cada intervenção possui apenas 1 (Não admite Null)  episódio de emergência.
+
+\underline{(Relação de um para muitos -> entidade do lado 1 vira entidade “pai” (Emergência)}\\
+\underline{e entidade do lado N vira entidade filho (Intervenção) e deve possuir PK da entidade Pai)}
+
+\textbf{5.Intervencao}(ID\_Intervencao, Data, Tipo, Descricao, Resultado, ID\_Emergencia, ID\_Procedimento)
+Chave Primária: ID\_Intervencao
+Chave Estrangeira:  ID\_Emergencia referencia Emergencia(ID\_Emergencia) e ID\_Procedimento referencia Procedimento(ID\_Procedimento)
+
+
+
+
+
+Cada procedimento pode ser realizado em 0 a N Intervenções (Admite Null)  cada Intervenção pode ter apenas 1 procedimento (Não admite Null)
+
+\underline{(Relação de um para muitos -> entidade do lado 1 vira entidade “pai” (Procedimento)}\\
+\underline{e entidade do lado N vira entidade filho (Intervencao) e deve possuir PK da entidade Pai)}
+
+\textbf{6.Procedimento}(ID\_Procedimento, Designação, Tipologia e Custo)
+Chave Primária: ID\_Procedimento
+
+
+Em cada intervenção participam 1 a N (Não admite Null)  Funcionarios e cada Funcionário pode participar em 0 a N (Admite Null)  Intervenções.
+
+\underline{(Relação de muitos para muitos -> Criar relação para representar o relacionamento}\\
+\underline{e inclua quaisquer atributos que fazem parte do relacionamento)}
+
+\textbf{7.Funcionario}(ID\_Funcionario, Nome, Categoria, Especialidade)
+Chave Primária: ID\_Funcionario
+
+\underline{(Tabela criada através da relação “Intervem”)}
+
+\textbf{8.Intervem}(ID\_Duncionario, ID\_Intervencao, Tempo, Custo)
+Chave Primária: ID\_Funcionario, ID\_Intervencao
+Chave Estrangeira ID\_Funcionario referencia Funcionario(ID\_Funcionario) e ID\_Intervencao referencia Intervencao(ID\_Intervencao)
+
+
+Em cada intervenção são usados 0 a N (Admite Null)  medicamentos e cada medicamento pode ser usado 0 a N (Admite Null) vezes .
+
+\underline{(Relação de muitos para muitos)}
+
+\textbf{9.Medicamento}(ID\_Medicamento, Via, Validade, Nome, Custo)
+Chave Primária: ID\_Medicamento
+
+\underline{(Tabela criada através da relação “usa-se”)}
+
+\textbf{10.Uso\_medicamento}(ID\_Intervencao, ID\_Medicamento, Dose, Data)
+Chave Primária: ID\_Intervencao, ID\_Medicamento
+Chave Estrangeira: ID\_Intervencao referencia Intervencao(ID\_Intervencao) e ID\_Medicamento referencia Medicamento(ID\_Medicamento)
+
+
+Em cada intervenção são usados 0 a N (Admite Null) Utensílios e cada Utensílio pode ser usado 0 a N (Admite Null) vezes.
+
+\underline{(Relação de muitos para muitos)}
+
+\textbf{11.Ferramenta}(ID\_Ferramenta, Validade, Nome, Estado, Custo)
+Chave Primária: ID\_Ferramenta
+
+\underline{(Tabela criada através da relação “usa-se”)}
+
+\textbf{12.Uso\_utensilio}(ID\_Intervencao, ID\_Ferramenta)
+Chave Primária: ID\_Intervencao, ID\_Ferramenta
+Chave Estrangeira: ID\_Intervencao referencia Intervencao(ID\_Intervencao) e ID\_Ferramenta referencia Ferramenta(ID\_Ferramenta)
+
 
 \section{Validação do Modelo com Interrogações do Utilizador}
-\begin{instrucoes}
-[Validação do modelo através da apresentação de 4-6 interrogações expressas
-em Álgebra Relacional que representem queries previamente enunciadas no
-conjunto de requisitos de manipulação estabelecidos na fase de definição de
-requisitos desenvolvida anteriormente.]
-\end{instrucoes}
 
-% Exemplo de interrogação em Álgebra Relacional:
-% \[
-%   \pi_{\mathit{nome},\,\mathit{email}}\big(\sigma_{\mathit{cidade}=\text{'Braga'}}(\mathit{Cliente})\big)
-% \]
+RM6: Consultar as alergias conhecidas de um animal antes de lhe administrar um medicamento (Para uma intervenção X)
+\[
+\pi_{\mathit{Cod\_microchip},\, \mathit{Nome},\, \mathit{Alergia}}\Big(\sigma_{\mathit{ID\_Intervencao} = X}(\mathit{Intervencao}) \bowtie_{\mathit{ID\_Emergencia} = \mathit{ID\_Emergencia}} \mathit{Emergencia} \bowtie_{\mathit{Cod\_microchip} = \mathit{Cod\_microchip}} \mathit{Animal}\Big)
+\]
+
+RM8: Listar os medicamentos e as ferramentas cuja validade termina dentro de um prazo indicado
+\[
+\pi_{\mathit{ID\_Medicamento},\, \mathit{Nome},\, \mathit{Validade}}\Big(\sigma_{\mathit{Validade} \ge \mathit{data\_atual} \land \mathit{Validade} \le \mathit{data\_limite}}(\mathit{Medicamento})\Big)
+\]
+\[
+\pi_{\mathit{ID\_Ferramenta},\, \mathit{Nome},\, \mathit{Validade}}\Big(\sigma_{\mathit{Validade} \ge \mathit{data\_atual} \land \mathit{Validade} \le \mathit{data\_limite}}(\mathit{Ferramenta})\Big)
+\]
+
+RM9.1: Listar os episódios de emergência em curso.
+\[
+\pi_{\mathit{ID\_Emergencia},\, \mathit{Cod\_microchip},\, \mathit{Motivo},\, \mathit{Data\_entrada},\, \mathit{Nivel\_triagem}}\Big(\sigma_{\mathit{Data\_saida} = \mathit{NULL}}(\mathit{Emergencia})\Big)
+\]
+
+RM9.2: Listar episódios de um dado nível de triagem N num período
+\[
+\pi_{\mathit{ID\_Emergencia},\, \mathit{Cod\_microchip},\, \mathit{Motivo},\, \mathit{Data\_entrada},\, \mathit{Nivel\_triagem}}\Big(\sigma_{\mathit{Nivel\_triagem} = N \land \mathit{Data\_entrada} \ge \mathit{data\_inicio} \land \mathit{Data\_entrada} \le \mathit{data\_fim}}(\mathit{Emergencia})\Big)
+\]
+
+RM10: Listar contactos do dono do animal
+\[
+\pi_{\mathit{Email},\, \mathit{Nome},\, \mathit{Nr\_Telefone}}\Big(\sigma_{\mathit{Cod\_microchip} = X}(\mathit{Animal}) \bowtie_{\mathit{Nif\_dono} = \mathit{NIF\_Dono}} \mathit{Dono} \bowtie_{\mathit{NIF\_Dono} = \mathit{NIF\_Dono}} \mathit{Telefone}\Big)
+\]

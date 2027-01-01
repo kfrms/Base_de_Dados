@@ -65,9 +65,11 @@ A Tabela 2 reúne os dados que o sistema tem de guardar. Os atributos assinalado
     \hline
     Funcionário & Qualquer funcionário do hospital: médico veterinário ou outro (por exemplo rececionista, gestor de armazém ou auxiliar). & Nome, número de profissional (6 dígitos), categoria e especialidade* (só se aplica aos médicos). \\
     \hline
-    Episódio de emergência & Operação ou cirurgia feita a um animal em situação de emergência. & ID, nível, data de entrada, data de saída* (só fica preenchida quando o animal sai) e motivo. \\
+    Episódio de emergência & Operação ou cirurgia feita a um animal em situação de emergência. & ID, nível, data de entrada, data de saída* (só fica preenchida quando o animal sai), motivo e custo. \\
     \hline
-    Procedimento & Procedimento realizado durante um episódio de emergência. & ID, designação, tipologia e custo. \\
+    Intervenção & Intervenção a realizar no contexto de um episódio de emergência. & ID, data, tipo, descrição, resultado*. \\
+    \hline
+    Procedimento & Catálogo de procedimentos possíveis a realizar numa intervenção. & ID, designação, tipologia e custo. \\
     \hline
     Medicamento & Medicamento utilizado nos episódios de emergência. & ID, nome, custo, via pelo qual é administrado e validade. Em cada utilização regista-se ainda a data, hora e a dose administrada. \\
     \hline
@@ -109,7 +111,7 @@ A Tabela 3 lista as operações que os utilizadores precisam de fazer. De RM6 a 
     \hline
     RM10 & Listar os procedimentos realizados por um médico num período e obter os contactos do dono de um animal. & Gestão, Receção \\
     \hline
-  \end{tabular}[cite: 6]
+  \end{tabular}
 \end{table}
 
 \textbf{Vertente de controlo}
