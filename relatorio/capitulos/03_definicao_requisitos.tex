@@ -5,18 +5,143 @@
 \label{cap:requisitos}
 
 \section{Método de Levantamento de Requisitos}
-\begin{instrucoes}
-[Identificação, justificação e caracterização das diversas formas de
-levantamento de requisitos adotadas, expondo os seus diversos intervenientes.
-Referir e incluir eventual documentação utilizada ou recolhida -- atas de
-reuniões, documentos de processos de trabalho, etc.]
-\end{instrucoes}
+Para possibilitar o levantamento dos requisitos, assumimos a responsabilidade de organização com o Dr. Francisco Pena de:
+\begin{itemize}
+\item Recuperação e organização da documentação que “sobreviveu” ao desastre, nomeadamente aquela relacionada às alergias dos animais que já lhes são conhecidos e aos prazos de validade das ferramentas para reduzir o prejuízo de comprar material desnecessariamente.
+\item Reuniões com toda a equipa administrativa para acessar, conhecer e observar os processos que decorrem no hospital
+\item Inquéritos breves a clientes para perceber quais as áreas que já se encontravam mais carenciadas no hospital mesmo antes do acidente com o objetivo de cobrir lacunas anteriormente presentes.
+\end{itemize}
+
+Durante a fase de levantamento de requisitos, os encontros realizados foram registados nos seguintes documentos:
+\begin{itemize}
+\item \textbf{Ata n.º 01:} Definiu os dados prioritários a recuperar após o incidente (alergias conhecidas e prazos de validade de materiais) e identificou os principais entraves do registo em papel nas emergências.
+\item \textbf{Ata n.º 02:} Mapeou o fluxo de atendimento, marcação de cirurgias e gestão de stock, destacando pontos onde ocorria duplicação de informação e perda de tempo.
+\item \textbf{Ata n.º 03:} Consolidou os resultados dos inquéritos breves aplicados aos clientes e validou os campos obrigatórios de dados necessários para avançar para o projeto conceptual.
+\end{itemize}
+Todos estes pontos deverão ser individualmente estudados, documentados e tratados. Tendo em conta a natureza deste projeto, é fulcral manter um forte foco unicamente nos dados.
+
 
 \section{Organização dos Requisitos Levantados}
-\begin{instrucoes}
-[Documentação e organização dos requisitos levantados, de acordo com a sua
-categorização (descrição, manipulação e controlo).]
-\end{instrucoes}
+Para organizar os requisitos levantados, começou-se por identificar quem usa o sistema e para quê. Só depois se agruparam os requisitos pelas três vertentes habituais: descrição (que dados é preciso guardar), manipulação (que registos e consultas é preciso fazer sobre esses dados) e controlo (quem pode fazer o quê e que regras os dados têm de cumprir). A informação de partida é a documentação conceptual do Hospital Veterinário Santos (versão 1.0, novembro de 2026), por isso os requisitos centram-se no percurso do animal em situação de emergência: desde o registo do dono e do animal, até ao episódio de emergência, aos procedimentos realizados e ao material e medicamentos gastos.
+
+\textbf{Vistas de utilização}
+Identificaram-se quatro vistas de utilização, uma por função na clínica. Cada vista mostra só a parte da informação de que aquele utilizador precisa para trabalhar.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Vistas de utilização do sistema}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{|p{3cm}|p{3.8cm}|p{7.2cm}|}
+    \hline
+    \textbf{Vista} & \textbf{Utilizadores} & \textbf{Informação que consulta ou regista} \\
+    \hline
+    Receção e atendimento & Rececionistas & Donos (contactos e morada), animais (microchip, espécie, raça) e abertura de episódios de emergência, pode visualizar informações de funcionários. \\
+    \hline
+    Clínica & Médicos veterinários & Informações do animal, episódios de emergência, procedimentos realizados, medicamentos administrados e ferramentas utilizadas, dados dos donos, dados dos funcionários. \\
+    \hline
+    Armazém e material & Gestores de armazém & Toda a informação relacionada a medicamentos e ferramentas, respetivos. \\
+    \hline
+    Gestão & Diretor clínico, direção administrativa e financeira, responsável de recursos humanos e operações & Todo o tipo de informações. \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\textbf{Vertente de descrição}
+A Tabela 2 reúne os dados que o sistema tem de guardar. Os atributos assinalados com * são opcionais. Todas as entidades têm um identificador próprio (id). O id do animal é atribuído no momento da admissão no hospital.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Entidades e atributos a guardar}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{|p{2.8cm}|p{4.2cm}|p{7cm}|}
+    \hline
+    \textbf{Entidade} & \textbf{Descrição} & \textbf{Atributos} \\
+    \hline
+    Dono & Pessoa responsável pelo animal. & NIF (9 dígitos), nome, email, telefone (podem existir vários) e morada (freguesia, código postal e município*). \\
+    \hline
+    Animal & Paciente atendido no hospital. & Código do microchip (15 dígitos), nome*, data de nascimento*, espécie, raça, peso e alergias*. \\
+    \hline
+    Funcionário & Qualquer funcionário do hospital: médico veterinário ou outro (por exemplo rececionista, gestor de armazém ou auxiliar). & Nome, número de profissional (6 dígitos), categoria e especialidade* (só se aplica aos médicos). \\
+    \hline
+    Episódio de emergência & Operação ou cirurgia feita a um animal em situação de emergência. & ID, nível, data de entrada, data de saída* (só fica preenchida quando o animal sai) e motivo. \\
+    \hline
+    Procedimento & Procedimento realizado durante um episódio de emergência. & ID, designação, tipologia e custo. \\
+    \hline
+    Medicamento & Medicamento utilizado nos episódios de emergência. & ID, nome, custo, via pelo qual é administrado e validade. Em cada utilização regista-se ainda a data, hora e a dose administrada. \\
+    \hline
+    Ferramenta & Ferramenta utilizada nos episódios de emergência. & ID, nome, validade*, estado* e custo. \\
+    \hline
+  \end{tabular}
+\end{table}
+
+
+\textbf{Vertente de manipulação}
+A Tabela 3 lista as operações que os utilizadores precisam de fazer. De RM6 a RM10 são consultas. RM6 e RM8 ligam-se diretamente aos objetivos da clínica: evitar erros por alergias não consultadas e reduzir o desperdício de material fora de validade.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Requisitos de manipulação}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{|p{1.4cm}|p{9.2cm}|p{3.4cm}|}
+    \hline
+    \textbf{Ref.} & \textbf{Requisito} & \textbf{Vista} \\
+    \hline
+    RM1 & Registar e atualizar os dados de um dono e dos seus animais. & Receção \\
+    \hline
+    RM2 & Abrir um episódio de emergência para um animal, indicando nível, data de entrada e descrição, e registar a data de saída quando o animal sai. & Receção, Clínica \\
+    \hline
+    RM3 & Registar os procedimentos realizados num episódio e os médicos que os realizaram. & Clínica \\
+    \hline
+    RM4 & Registar os medicamentos administrados (dose, via, data e hora) e as ferramentas usadas num episódio. & Clínica \\
+    \hline
+    RM5 & Registar a entrada de medicamentos e ferramentas em armazém, com validade, e atualizar o estado das ferramentas. & Armazém \\
+    \hline
+    RM6 & Consultar as alergias conhecidas de um animal antes de lhe administrar um medicamento. & Clínica \\
+    \hline
+    RM7 & Consultar o histórico de episódios de emergência de um animal, com procedimentos, medicamentos e ferramentas. & Clínica \\
+    \hline
+    RM8 & Listar os medicamentos e as ferramentas cuja validade termina dentro de um prazo indicado. & Armazém, Gestão \\
+    \hline
+    RM9 & Listar os episódios de emergência em curso e os de um dado nível, num período. & Clínica, Gestão \\
+    \hline
+    RM10 & Listar os procedimentos realizados por um médico num período e obter os contactos do dono de um animal. & Gestão, Receção \\
+    \hline
+  \end{tabular}[cite: 6]
+\end{table}
+
+\textbf{Vertente de controlo}
+A Tabela 4 reúne as regras de acesso e de integridade. Os perfis de acesso seguem o objetivo de garantir segurança definido na secção 1.2. A divisão exata das permissões por vista é uma proposta nossa, que será confirmada na validação da secção 2.3.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Requisitos de controlo}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{|p{1.4cm}|p{12.8cm}|}
+    \hline
+    \textbf{Ref.} & \textbf{Requisito} \\
+    \hline
+    RC1 & Cada funcionário acede ao sistema com um perfil que corresponde a uma das quatro vistas de utilização. \\
+    \hline
+    RC2 & Só os médicos veterinários registam procedimentos, medicamentos administrados e ferramentas usadas num episódio. \\
+    \hline
+    RC3 & A receção cria e altera donos, animais e a abertura de episódios, mas não altera dados clínicos já registados. \\
+    \hline
+    RC4 & Só o armazém altera a lista de medicamentos e de ferramentas, as validades e o estado das ferramentas. \\
+    \hline
+    RC5 & Só a gestão acede a relatórios de atividade e altera perfis de acesso. \\
+    \hline
+    RC6 & O NIF do dono, o microchip do animal e o número de profissional são únicos e não se repetem. \\
+    \hline
+    RC7 & Os atributos obrigatórios da Tabela 2 têm de estar sempre preenchidos antes de o registo ser guardado. \\
+    \hline
+    RC8 & Fazem-se cópias de segurança regulares da base de dados, para que uma perda de dados como a da inundação não volte a acontecer. \\
+    \hline
+  \end{tabular}
+\end{table}
 
 % Exemplo de tabela de requisitos:
 % \begin{table}[H]
@@ -34,7 +159,29 @@ categorização (descrição, manipulação e controlo).]
 % \end{table}
 
 \section{Análise e Validação Geral dos Requisitos}
-\begin{instrucoes}
-[Validação dos requisitos apresentados com os diversos intervenientes do
-processo. Relatar eventuais anomalias e ações corretivas desenvolvidas.]
-\end{instrucoes}
+
+\textbf{Análise:}
+
+Após o estudo dos processos dos funcionários da clínica e os seus respectivos requisitos levantados, começou a análise e validação dos requisitos levantados. Para tal, a parte da equipa designada a estas análises verificou a existência de:
+\begin{itemize}
+\item Inconsistências entre unidades de medida(medidas no sistema imperial e no métrico) e formatos de datas(dia/mês/ano e mês/dia/ano) nas caixas de medicamentos e ferramentas. Para tal, uniformiza-se as medidas para o sistema métrico
+\item Redundâncias na documentação recuperada, tendo muita desta dados desnecessários como morada ou telemóvel do dono de um animal. Para acabar com estas redundâncias, é possível usar apenas o NIF do dono em cada documento visto que, com este, todos os seus outros dados serão acessíveis
+\end{itemize}
+
+\textbf{Validação:}
+
+Para garantir a consistência, integridade e segurança dos dados perante operações, a equipa tomou algumas decisões:
+\begin{itemize}
+\item Todas as quantidades, dosagens e dimensões seguirão o sistema métrico e todas as datas seguirão o mesmo formato. 
+\item Cada animal fica associado a, no máximo, um dono(sendo este identificado pelo seu NIF). Mantém-se a possibilidade de um animal não ter dono para permitir o registo e um tratamento eficaz de um animal de rua.
+\item Se um animal de rua tiver a sua entrada admitida mas não tiver microchip, um será colocado para referência futura.
+\item Cada episódio de emergência fará referência a um e apenas um animal, mesmo que dois episódios aconteçam ao mesmo tempo.
+\item Num episódio de emergência poderão ocorrer várias intervenções ou até mesmo nenhuma.
+\item Numa intervenção é aplicado um e apenas um procedimento.
+\item Um procedimento tanto pode ainda não ter sido usado numa intervenção como pode ser usado em várias.
+\item Nas intervenções poderão ser administrados medicamentos, cuja dose e data/hora de administração será anotada. Também poderão ser usadas ferramentas.
+\item Em todas as intervenções têm que estar presentes pelo menos um funcionário(médico) para a realizar.
+\item Os medicamentos, funcionários e ferramentas serão unicamente identificados por um id.
+\end{itemize}
+\textbf{Este conjunto de regras e requisitos foi partilhado, revisto e aprovado pelo Dr. Francisco Pena e pela sua equipa administrativa.}
+

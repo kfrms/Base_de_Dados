@@ -5,36 +5,91 @@
 \label{cap:modelacao-conceptual}
 
 \section{Apresentação da Abordagem de Modelação Realizada}
-\begin{instrucoes}
-[Descrição da abordagem de modelação conceptual adotada, com referência à
-notação e ferramenta adotadas.]
-\end{instrucoes}
+A modelação conceptual parte dos requisitos da secção 2.2, da documentação conceptual do hospital (versão 1.0, novembro de 2026) e do diagrama revisto depois do feedback. Seguiu-se a abordagem de Connolly e Begg, que constrói o modelo Entidade-Relacionamento em cinco passos:
+\begin{itemize}
+\item identificar as entidades a partir dos nomes que aparecem nos requisitos (secção 4.2);
+\item identificar os relacionamentos entre as entidades e as suas multiplicidades (secção 4.3);
+\item identificar os atributos das entidades, com tipo, tamanho e indicação de aceitarem valor nulo (secção 4.4);
+\item definir o identificador (chave primária) de cada entidade;
+\item desenhar o diagrama e validá-lo contra os requisitos (secção 4.5).
+\end{itemize}
+\textbf{Notação}
+
+As entidades são desenhadas como retângulos com os seus atributos lá dentro, e os relacionamentos como losangos. A chave primária está sublinhada e os atributos opcionais levam um ponto de interrogação. Segue-se a notação de Connolly e Begg: a multiplicidade (mínimo,máximo) junto a uma entidade diz com quantas ocorrências dessa entidade se relaciona uma ocorrência da outra entidade. Por exemplo, "Dono (0,1) – Possui – Animal (1,N)" quer dizer que um animal tem zero ou um dono e que um dono tem um ou mais animais. Os valores a vermelho, seguidos de ponto de interrogação, são propostas da equipa que ainda não foram confirmadas. O diagrama foi desenhado em brModelo.
+
+\textbf{Decisões de modelação}
+
+O modelo tem estas características principais:
+\begin{itemize}
+\item O episódio de emergência não se liga diretamente ao material nem aos médicos. Liga-se a Intervenções, e cada Intervenção usa ferramentas e medicamentos, inclui procedimentos e é operada por médicos;
+\item Um animal tem zero ou um dono, e um dono tem um ou mais animais;
+\item O episódio de emergência guarda o nível de triagem à entrada (por exemplo, vermelho ou verde).
+\end{itemize}
 
 \section{Identificação e Caracterização das Entidades}
-\begin{instrucoes}
-[Explicação do processo de identificação das entidades do sistema. Enumeração
-e fundamentação de cada uma das entidades identificadas, tendo em conta a
-caracterização sugerida em \textcite{connolly2015}. Indicar os requisitos
-que originaram cada uma das entidades.]
-\end{instrucoes}
+As entidades foram identificadas procurando, nos requisitos da secção 3.2 e na documentação conceptual, os nomes de pessoas, coisas e acontecimentos sobre os quais o hospital precisa de guardar dados. Cada candidata foi aceite se tinha dados próprios e identificação própria. Existem oito entidades, com a caracterização sugerida por Connolly e Begg (descrição, sinônimos e ocorrência) e os requisitos da secção 3.2 que as originaram.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Entidades, sinónimos, ocorrências e requisitos de origem}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{|p{2.2cm}|p{3.8cm}|p{2.2cm}|p{3.3cm}|p{2.3cm}|}
+    \hline
+    \textbf{Entidade} & \textbf{Descrição} & \textbf{Sinónimos} & \textbf{Ocorrência} & \textbf{Requisitos de origem} \\
+    \hline
+    Dono & Pessoa responsável por um ou mais animais. & Cliente, proprietário & Cada pessoa registada como responsável por animais do hospital. & RM1, RM10, RC6 \\
+    \hline
+    Animal & Paciente atendido no hospital, identificado por um id atribuído na admissão. & Paciente & Cada animal admitido no hospital. & RM1, RM6, RM7, RC6 \\
+    \hline
+    Episódio de emergência & Operação ou cirurgia feita a um animal em situação de emergência. Guarda o nível de triagem à entrada. & Urgência & Cada vez que um animal dá entrada em emergência. & RM2, RM9 \\
+    \hline
+    Funcionário & Funcionário do hospital, identificado pelo id de empregado e com uma função. Incluindo todo o tipo de veterinário, ao diretor, e ao pessoal da limpeza. & Empregado & Cada pessoa que trabalha no hospital. & RC1 a RC5 \\
+    \hline
+    Intervenção & Ato feito dentro de um episódio de emergência. Reúne os procedimentos, o material e os medicamentos usados e os médicos que operam. & Ato clínico & Cada intervenção feita num episódio. & RM2 a RM4 \\
+    \hline
+    Ferramentas & Ferramentas usadas nas intervenções. & Instrumento, material cirúrgico & Cada ferramenta em stock. & RM4, RM5, RM8 \\
+    \hline
+    Medicamentos & Medicamentos usados nas intervenções, com dose, via e custo. & Fármaco & Cada medicamento em stock ou administrado. & RM4 a RM6, RM8 \\
+    \hline
+    Procedimentos & Procedimentos feitos numa intervenção, com resultado e custo. & Tratamento, técnica & Cada procedimento realizado. & RM3, RM10 \\
+    \hline
+  \end{tabular}
+\end{table}
 
 \section{Identificação e Caracterização dos Relacionamentos}
-\begin{instrucoes}
-[Explicação do processo de identificação dos relacionamentos entre as
-entidades definidas. Enumeração e fundamentação de cada um dos relacionamentos
-identificados, tendo em conta a caracterização sugerida em
-\textcite{connolly2015}. Indicar os requisitos que originaram cada um dos
-relacionamentos.]
-\end{instrucoes}
+Os relacionamentos nasceram das ligações descritas nos requisitos de descrição da secção 2.2 e no diagrama revisto. Identificaram-se sete relacionamentos binários, três deles de muitos para muitos (R4, R5 e R7). A Tabela 8 indica as entidades, as multiplicidades e o que cada um significa. 
+
+\begin{table}[htbp]
+  \centering
+  \caption{Relacionamentos, multiplicidades, descrições e requisitos de origem}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{|p{1.2cm}|p{3.0cm}|p{2.9cm}|p{4.7cm}|p{2.2cm}|}
+    \hline
+    \textbf{Ref.} & \textbf{Relacionamento} & \textbf{Multiplicidade} & \textbf{Descrição} & \textbf{Requisitos de origem} \\
+    \hline
+    R1 & Dono -- Possui -- Animal & Dono (0,1); Animal (1,N) & Um animal pode ter zero ou um dono. Um dono tem um ou mais animais. & RM1 \\
+    \hline
+    R2 & Animal -- Possui -- Episódio de emergência & Animal (1,1); Episódio (0,N) & Um animal pode ter vários episódios de emergência. Cada episódio é de um só animal. & RM2, RM7 \\
+    \hline
+    R3 & Episódio de emergência -- Possui -- Intervenção & Episódio (1,1); Intervenção (1,N). & Um episódio tem uma ou mais intervenções. Cada intervenção pertence a um só episódio. & RM2, RM3 \\
+    \hline
+    R4 & Intervenção -- Usa-se -- Ferramentas & Intervenção (0,N); Ferramentas (0,N) & Muitos para muitos. Uma intervenção pode usar várias ferramentas e uma ferramenta pode ser usada em várias intervenções. & RM4 \\
+    \hline
+    R5 & Intervenção -- Usa-se -- Medicamentos & Intervenção (0,N); Medicamentos (0,N) & Muitos para muitos. Uma intervenção pode usar vários medicamentos e um medicamento pode ser usado em várias intervenções. & RM4 \\
+    \hline
+    R6 & Intervenção -- tem -- Procedimentos & Intervenção (0,N); Procedimentos (1,1). & Numa intervenção é aplicado um e apenas um procedimento. Um procedimento pode não estar ainda associado a nenhuma intervenção ou ser aplicado em várias. & RM3 \\
+    \hline
+    R7 & Intervenção -- Opera -- Funcionário & Intervenção (0,N); Funcionário(1,N). & Cada intervenção é operada por um ou mais médicos. Um médico opera várias intervenções. & RM3, RM10 \\
+    \hline
+  \end{tabular}
+\end{table}
 
 \section{Identificação e Caracterização dos Atributos}
-\begin{instrucoes}
-[Explicação do processo de identificação dos vários atributos das entidades e
-dos relacionamentos. Enumeração e fundamentação de cada atributo,
-organizando-os por entidades e relacionamentos identificados, tendo em conta a
-caracterização sugerida em \textcite{connolly2015}. Indicar os requisitos que
-originaram cada um dos atributos enumerados.]
-\end{instrucoes}
+Os atributos foram identificados a partir do diagrama revisto e da documentação conceptual. Para cada um indicam-se o tipo e o tamanho, se aceita valor nulo (S) ou não (N) e uma observação. Os tipos e tamanhos seguem a documentação conceptual. Quando o atributo não existia nela (custo, nível de triagem e outros), o tipo é uma proposta nossa e está marcado com "proposto". Todas as entidades têm um id como chave primária. Há um atributo composto, a Morada do Dono.
 
 \section{Apresentação e Explicação do Diagrama ER Produzido}
 \begin{instrucoes}

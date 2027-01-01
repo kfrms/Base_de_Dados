@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.10.3)  30 DEC 2026 22:33
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.31)  1 JAN 2027 01:55
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**/home/kfrms/Documents/BD/Base_de_Dados/relatorio/main.tex
-(/home/kfrms/Documents/BD/Base_de_Dados/relatorio/main.tex
+**/home/afonso-correia/Documentos/Base_de_Dados/relatorio/main.tex
+(/home/afonso-correia/Documentos/Base_de_Dados/relatorio/main.tex
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
 (/usr/share/texlive/texmf-dist/tex/latex/base/report.cls
@@ -47,7 +47,7 @@ Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
 Package: babel 2024/01/07 v24.1 The Babel package
 \babel@savecnt=\count196
 \U@D=\dimen141
-\l@unhyphenated=\language89
+\l@unhyphenated=\language6
  (/usr/share/texlive/texmf-dist/tex/generic/babel/txtbabel.def)
 \bbl@readstream=\read2
 \bbl@dirlevel=\count197
@@ -509,7 +509,7 @@ Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 \bibhang=\skip73
 \blx@bcfin=\read4
 \blx@bcfout=\write4
-\blx@langwohyphens=\language90
+\blx@langwohyphens=\language7
 \c@mincomprange=\count359
 \c@maxcomprange=\count360
 \c@mincompwidth=\count361
@@ -988,42 +988,251 @@ Cap\'{\i }tulo 1.
 ) [7
 
 
-]
+] [8]
 \openout2 = `capitulos/02_definicao_sistema.aux'.
 
  (./capitulos/02_definicao_sistema.tex
 Cap\'{\i }tulo 2.
-[8
+[9
 
 
 
 
-] [9]) [10]
+] [10] [11] [12]
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line 111.
+
+Underfull \hbox (badness 1275) in paragraph at lines 115--115
+[]|\T1/qhv/b/n/8 (+20) 1. Pla-ne-a-mento
+ []
+
+
+Underfull \hbox (badness 4096) in paragraph at lines 115--115
+[]|\T1/qhv/m/n/8 (+20) Direção, Ges-tor de
+ []
+
+
+Underfull \hbox (badness 5802) in paragraph at lines 119--119
+[]|\T1/qhv/b/n/8 (+20) 3.1 Pro-jeto con-
+ []
+
+
+Underfull \hbox (badness 3098) in paragraph at lines 129--129
+[]|\T1/qhv/m/n/8 (+20) Testador, Pro-gra-ma-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 131--131
+[]|\T1/qhv/m/n/8 (+20) Formador, Ve-te-ri-ná-
+ []
+
+[13] [14]) [15]
 \openout2 = `capitulos/03_definicao_requisitos.aux'.
 
  (./capitulos/03_definicao_requisitos.tex
 Cap\'{\i }tulo 3.
-) [11
+[16
 
 
 
 
 ]
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <10.95> on input line 35.
+
+Underfull \hbox (badness 1275) in paragraph at lines 45--45
+\T1/qhv/m/n/10.95 (+20) re-cur-sos hu-ma-nos e
+ []
+
+[17]
+Underfull \hbox (badness 10000) in paragraph at lines 68--68
+[]|\T1/qhv/m/n/10.95 (+20) Episódio de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 68--68
+[]|\T1/qhv/m/n/10.95 (+20) Operação ou ci-rur-gia
+ []
+
+
+Underfull \hbox (badness 1895) in paragraph at lines 68--68
+\T1/qhv/m/n/10.95 (+20) feita a um ani-mal em
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 72--72
+[]|\T1/qhv/m/n/10.95 (+20) Medicamento uti-li-zado
+ []
+
+
+Underfull \hbox (badness 1742) in paragraph at lines 74--74
+\T1/qhv/m/n/10.95 (+20) epi-só-dios de emer-gên-
+ []
+
+
+Overfull \hbox (3.94733pt too wide) in paragraph at lines 88--113
+ [][]\T1/qhv/m/n/10.95 (-20) [cite: 
+ []
+
+[18] [19] [20]) [21]
 \openout2 = `capitulos/04_modelacao_conceptual.aux'.
 
  (./capitulos/04_modelacao_conceptual.tex
 Cap\'{\i }tulo 4.
-[12
+[22
 
 
 
 
-]) [13]
+]
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line 38.
+
+Underfull \hbox (badness 1838) in paragraph at lines 42--42
+[]|\T1/qhv/m/n/10 (+20) Cada pes-soa re-gis-
+ []
+
+
+Underfull \hbox (badness 2229) in paragraph at lines 42--42
+\T1/qhv/m/n/10 (+20) vel por ani-mais do
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 42--43
+[]|\T1/qhv/m/n/10 (+20) RM1, RM10,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 44--44
+[]|\T1/qhv/m/n/10 (+20) Paciente aten-dido no
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 44--44
+\T1/qhv/m/n/10 (+20) hos-pi-tal, iden-ti-fi-cado
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 44--45
+[]|\T1/qhv/m/n/10 (+20) RM1, RM6,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 46--46
+[]|\T1/qhv/m/n/10 (+20) Episódio de
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 46--46
+[]|\T1/qhv/m/n/10 (+20) Operação ou ci-rur-gia
+ []
+
+
+Underfull \hbox (badness 1533) in paragraph at lines 46--46
+\T1/qhv/m/n/10 (+20) feita a um ani-mal em
+ []
+
+
+Underfull \hbox (badness 1028) in paragraph at lines 46--46
+\T1/qhv/m/n/10 (+20) mal dá en-trada em
+ []
+
+
+Underfull \hbox (badness 1231) in paragraph at lines 48--48
+\T1/qhv/m/n/10 (+20) iden-ti-fi-cado pelo id de
+ []
+
+
+Underfull \hbox (badness 1509) in paragraph at lines 50--50
+\T1/qhv/m/n/10 (+20) Reúne os pro-ce-di-men-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 50--50
+[]|\T1/qhv/m/n/10 (+20) Cada in-ter-ven-ção
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 52--52
+[]|\T1/qhv/m/n/10 (+20) Instrumento,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 52--53
+[]|\T1/qhv/m/n/10 (+20) RM4, RM5,
+ []
+
+
+Overfull \hbox (1.02357pt too wide) in paragraph at lines 54--54
+[]|\T1/qhv/m/n/10 (-20) Medicamentos| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 54--54
+[]|\T1/qhv/m/n/10 (+20) Medicamentos usa-dos
+ []
+
+
+Underfull \hbox (badness 6575) in paragraph at lines 54--54
+[]|\T1/qhv/m/n/10 (+20) Cada me-di-ca-mento
+ []
+
+
+Underfull \hbox (badness 4242) in paragraph at lines 54--55
+[]|\T1/qhv/m/n/10 (+20) RM4 a RM6,
+ []
+
+
+Overfull \hbox (2.61017pt too wide) in paragraph at lines 56--56
+[]|\T1/qhv/m/n/10 (-20) Procedimentos| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 56--56
+[]|\T1/qhv/m/n/10 (+20) Procedimentos fei-tos
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 56--56
+[]|\T1/qhv/m/n/10 (+20) Tratamento,
+ []
+
+
+Underfull \hbox (badness 4913) in paragraph at lines 56--56
+[]|\T1/qhv/m/n/10 (+20) Cada pro-ce-di-mento
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 72--73
+[]|\T1/qhv/b/n/10 (+20) Requisitos
+ []
+
+
+Underfull \hbox (badness 2409) in paragraph at lines 74--74
+[]|\T1/qhv/m/n/10 (+20) Dono -- Pos-sui --
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 82--82
+\T1/qhv/m/n/10 (+20) Me-di-ca-men-tos
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 84--84
+\T1/qhv/m/n/10 (+20) Pro-ce-di-men-tos
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 86--86
+[]|\T1/qhv/m/n/10 (+20) Intervenção --
+ []
+
+[23] [24] [25]) [26]
 \openout2 = `capitulos/05_modelacao_logica.aux'.
 
  (./capitulos/05_modelacao_logica.tex
 Cap\'{\i }tulo 5.
-) [14
+) [27
 
 
 
@@ -1033,35 +1242,39 @@ Cap\'{\i }tulo 5.
 
  (./capitulos/06_implementacao_fisica.tex
 Cap\'{\i }tulo 6.
-[15
+[28
 
 
 
 
-]) [16]
+]) [29]
 \openout2 = `capitulos/07_conclusoes.aux'.
 
  (./capitulos/07_conclusoes.tex
 Cap\'{\i }tulo 7.
-) [17
+) [30
 
 
 
 
-] [18
+]
+
+LaTeX Warning: Empty bibliography on input line 182.
+
+[31
 
 
 
 ]
 \openout2 = `capitulos/08_siglas.aux'.
 
- (./capitulos/08_siglas.tex) [19
+ (./capitulos/08_siglas.tex) [32
 
 
 ]
 \openout2 = `capitulos/09_anexos.aux'.
 
- (./capitulos/09_anexos.tex) [20
+ (./capitulos/09_anexos.tex) [33
 
 
 
@@ -1072,24 +1285,24 @@ LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 0ADDCEBE8710E11586B148780E97BCFB;8392.
+(rerunfilecheck)             Checksum: 6E68CE9461C16345C4B2F65F06D3CA96;8395.
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 35061 strings out of 474222
- 660616 string characters out of 5748733
- 1933975 words of memory out of 5000000
- 56578 multiletter control sequences out of 15000+600000
- 608055 words of font info for 129 fonts, out of 8000000 for 9000
- 1141 hyphenation exceptions out of 8191
- 84i,13n,87p,1050b,2809s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 35067 strings out of 476162
+ 658646 string characters out of 5794813
+ 1961975 words of memory out of 5000000
+ 56155 multiletter control sequences out of 15000+600000
+ 631423 words of font info for 219 fonts, out of 8000000 for 9000
+ 16 hyphenation exceptions out of 8191
+ 84i,13n,87p,1057b,2809s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/tex-gyre/qhvb.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qhvbi.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qhvr.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qhvri.pfb>
-Output written on main.pdf (20 pages, 150162 bytes).
+Output written on main.pdf (33 pages, 182133 bytes).
 PDF statistics:
- 324 PDF objects out of 1000 (max. 8388607)
- 288 compressed objects within 3 object streams
- 61 named destinations out of 1000 (max. 500000)
- 35114 words of extra memory for PDF output out of 35830 (max. 10000000)
+ 396 PDF objects out of 1000 (max. 8388607)
+ 345 compressed objects within 4 object streams
+ 80 named destinations out of 1000 (max. 500000)
+ 55594 words of extra memory for PDF output out of 61914 (max. 10000000)
 
