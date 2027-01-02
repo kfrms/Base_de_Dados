@@ -467,10 +467,10 @@ OUTPUT capitulos/05_modelacao_logica.aux
 INPUT ./capitulos/05_modelacao_logica.tex
 INPUT ./capitulos/05_modelacao_logica.tex
 INPUT capitulos/05_modelacao_logica.tex
-INPUT ./imagens/BD_projeto_md_logico.png
-INPUT ./imagens/BD_projeto_md_logico.png
-INPUT ./imagens/BD_projeto_md_logico.png
-INPUT ./imagens/BD_projeto_md_logico.png
+INPUT ./imagens/BD_projeto_md_logico2.png
+INPUT ./imagens/BD_projeto_md_logico2.png
+INPUT ./imagens/BD_projeto_md_logico2.png
+INPUT ./imagens/BD_projeto_md_logico2.png
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmti12.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmti8.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmti7.tfm
