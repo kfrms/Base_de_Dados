@@ -12,18 +12,38 @@ O esquema resultante(5.2) foi validado quanto à atomicidade dos dados, ausênci
 
 \section{Apresentação e Explicação do Modelo Lógico Produzido}
 
-\includegraphics[width=\textwidth]{BD_projeto_md_logico2.png}
+A conversão do modelo conceptual para o modelo lógico foi efetuada seguindo as regras formais de mapeamento relacional, com o objetivo de assegurar a atomicidade dos dados, eliminar redundâncias e garantir a integridade referencial.
+
+As oito entidades independentes deram origem às tabelas principais do sistema. A tabela ‘Dono’, é identificada pela chave primária e os atributos simples que já foram identificados na modelação conceptual, a não ser o atributo composto ‘Morada’ que foi decomposto e colocado na tabela.O atributo multivalor ‘dono\_telf’ foi transformado numa tabela, cuja chave primária é composta pela chave estrangeira ‘Nif\_dono’ (que referencia Dono) e por Nr\_telemovel.
+
+A tabela ‘Animal’, identificada por ‘Cod\_microchip’ e registra os atributos que anteriormente já foram referidos, além disso também inclui a chave estrangeira ‘Dono\_Nif’ (proveniente da relação com ‘Dono’), que admite valores nulos para permitir o registro de animais de rua sem donos associados.
+
+Já a tabela ‘Episodio\_de\_emergencia’ tem como chave primária ‘Id\_emergencia’, inclui os seus atributos simples associados à entidade e recebe a chave estrangeira obrigatória ‘Cod\_microchip’ para identificar o paciente admitido.
+
+Na sequência clínica, a tabela ‘Intervenção’, identificada por ‘Id\_intervencao’ armazena os atributos simples associados na modelação conceptual e recebe duas chaves estrangeiras o ‘Id\_emergencia’, que liga cada ato clínico ao respetivo episodio de emergencia, e ‘Id\_Procedimento’, que associa a intervenção a um procedimento do catálogo.
+
+Este catálogo é suportado pela tabela ‘Procedimento’, identificada por ‘Id\_procedimento’ , ‘Ferramenta’ identificada por ‘Id\_ferramenta’ e ‘Medicamento’ identificada por ‘Id\_medicamento’ e todas as tabelas estão associadas com os devidos atributos.
+
+Por fim, os três relacionamentos de muitos-para-muitos deram origem a tabelas associativas com chave primária composta. A tabela intervém com chave formada por ‘Id\_intervencao’ e ‘Id\_funcionario’, registra a participação dos colaboradores em cada ato clínico e integra os atributos próprios ‘Tempo’, ‘Função’ e ‘Custo’. 
+
+A tabela ‘intervencao\_ferramenta’, composta por ‘Id\_intervencao’ e ‘Id\_ferramenta’. E a tabela ‘intervencao\_medicamento’, cuja chave primária reúne ‘Id\_intervencao’ e ‘Id\_medicamento’, regista os fármacos administrados em cada ato clínico e guarda os atributos próprios ‘Dose’ e ‘Data/hora’.
+
+% \includegraphics[width=\textwidth]{BD_projeto_md_logico.png}
+%Erro da imagem nao encontrada
 
 \section{Normalização de Dados}
 
 \underline{Atributos Derivados são removidos + Atributos simples presentes nos atributos compostos}
+
+%Ainda existem inconsistencias entre o modelo atual e as tabelas, achei pertinemte olhar para isso com mais calma
+%EX:Telefone possui chave estrangeira que referencia Dono(Nif_Dono) Porem na tab dono nao existe Nif_dono só NIF
 
 \textbf{1.Dono}(NIF\_Dono, Nome, Email, Freguesia, Cod\_postal, Municipio)
 Chave Primária - NIF\_Dono
 
 \underline{(Atributo Multivalorado -> Tabela com PK do Dono)}
 
-\textbf{2.Telefone}(NIF\_Dono, Nr\_Telefone)
+\textbf{2.dono\_telf}(NIF\_Dono, Nr\_Telefone)
 Chave Primária - NIF\_Dono, Nr\_Telefone
 Chave Estrangeira - NIF\_Dono referencia Dono(NIF\_Dono).
 
@@ -43,7 +63,7 @@ Animal pode ter 0 a N (Admite Null)  episódios de emergência e cada episódio 
 
 \underline{entidade do lado N vira entidade filho (Ep\_emergencia) e deve possuir PK da entidade Pai)}
 
-\textbf{4.Emergencia}(ID\_Emergencia, Nivel\_triagem, Data\_entrada, Data\_saida, Motivo, Custo, Cod\_microchip)
+\textbf{4.Episodio de emergencia}(ID\_Emergencia, Nivel\_triagem, Data\_entrada, Data\_saida, Motivo, Custo, Cod\_microchip)
 Chave Primária: ID\_Emergencia
 Chave Estrangeira: Cod\_microchip referencia Animal(Cod\_microchip)
 
@@ -53,7 +73,7 @@ Cada episódio de emergência possui 0 a N (Admite Null)  intervenções e cada 
 \underline{(Relação de um para muitos -> entidade do lado 1 vira entidade “pai” (Emergência)}\\
 \underline{e entidade do lado N vira entidade filho (Intervenção) e deve possuir PK da entidade Pai)}
 
-\textbf{5.Intervencao}(ID\_Intervencao, Data, Tipo, Descricao, Resultado, ID\_Emergencia, ID\_Procedimento)
+\textbf{5.Intervenção}(ID\_Intervencao, Data, Tipo, Descricao, Resultado, ID\_Emergencia, ID\_Procedimento)
 Chave Primária: ID\_Intervencao
 Chave Estrangeira:  ID\_Emergencia referencia Emergencia(ID\_Emergencia) e ID\_Procedimento referencia Procedimento(ID\_Procedimento)
 
@@ -75,7 +95,7 @@ Em cada intervenção participam 1 a N (Não admite Null)  Funcionarios e cada F
 \underline{(Relação de muitos para muitos -> Criar relação para representar o relacionamento}\\
 \underline{e inclua quaisquer atributos que fazem parte do relacionamento)}
 
-\textbf{7.Funcionario}(ID\_Funcionario, Nome, Categoria, Especialidade)
+\textbf{7.Funcionário}(ID\_Funcionario, Nome, Categoria, Especialidade)
 Chave Primária: ID\_Funcionario
 
 \underline{(Tabela criada através da relação “Intervem”)}
@@ -94,7 +114,7 @@ Chave Primária: ID\_Medicamento
 
 \underline{(Tabela criada através da relação “usa-se”)}
 
-\textbf{10.Uso\_medicamento}(ID\_Intervencao, ID\_Medicamento, Dose, Data)
+\textbf{10.Intervencao\_medicamento}(ID\_Intervencao, ID\_Medicamento, Dose, Data)
 Chave Primária: ID\_Intervencao, ID\_Medicamento
 Chave Estrangeira: ID\_Intervencao referencia Intervencao(ID\_Intervencao) e ID\_Medicamento referencia Medicamento(ID\_Medicamento)
 
@@ -108,7 +128,7 @@ Chave Primária: ID\_Ferramenta
 
 \underline{(Tabela criada através da relação “usa-se”)}
 
-\textbf{12.Uso\_utensilio}(ID\_Intervencao, ID\_Ferramenta)
+\textbf{12.Intervencao\_ferramenta}(ID\_Intervencao, ID\_Ferramenta)
 Chave Primária: ID\_Intervencao, ID\_Ferramenta
 Chave Estrangeira: ID\_Intervencao referencia Intervencao(ID\_Intervencao) e ID\_Ferramenta referencia Ferramenta(ID\_Ferramenta)
 

@@ -3,12 +3,10 @@
 % =============================================================================
 \chapter{Implementação Física}
 \label{cap:implementacao-fisica}
+%Revisar se isto dos excertos esta ok%
+
 
 \section{Apresentação e Explicação da Base de Dados Implementada}
-\begin{instrucoes}
-[Apresentação do processo de implementação física da base de dados, expondo
-e justificando a forma como criaram cada uma das tabelas do esquema lógico.]
-\end{instrucoes}
 
 % Exemplo de excerto de código SQL:
 % \begin{lstlisting}[style=sql, caption={Criação da tabela Cliente.}, label={lst:cliente}]
@@ -22,11 +20,137 @@ e justificando a forma como criaram cada uma das tabelas do esquema lógico.]
 % Para incluir um ficheiro .sql completo:
 % \lstinputlisting[style=sql, caption={Script de criação.}]{sql/criacao.sql}
 
+A criação de utilizadores da base de dados foi feita em SQL com efeito de criação de usuários e as suas respectivas permissões de manipulação de dados. Foram também criados os roles de cada área do hospital veterinário Santos sendo os mesmos os seguintes:
+
+\begin{lstlisting}[style=sql, caption={Criação dos roles}, label={lst:criacao_role}]
+CREATE ROLE 'role_gestao', 'role_clinica', 'role_rececao', 'role_armazem';
+\end{lstlisting}
+
+\textbf{Atribuição de privilégios}
+
+\begin{lstlisting}[style=sql, caption={Gestão}, label={lst:gestão_1}]
+GRANT ALL PRIVILEGES ON Clinica.* TO 'role_gestao' WITH GRANT OPTION;
+\end{lstlisting}
+
+\begin{lstlisting}[style=sql, caption={Clínica}, label={lst:clínica_1}]
+GRANT SELECT ON Clinica.Dono TO 'role_clinica';
+GRANT SELECT ON Clinica.dono_telf TO 'role_clinica';
+GRANT SELECT ON Clinica.Animal TO 'role_clinica';
+GRANT SELECT, INSERT, UPDATE ON Clinica.Episódio_de_emergencia TO 'role_clinica';
+GRANT SELECT, INSERT, UPDATE ON Clinica.Intervenção TO 'role_clinica';
+GRANT SELECT, INSERT, UPDATE ON Clinica.intervem TO 'role_clinica';
+GRANT SELECT, INSERT, UPDATE ON Clinica.Intervencao_medicamento TO 'role_clinica';
+GRANT SELECT, INSERT, UPDATE ON Clinica.intervencao_ferramenta TO 'role_clinica';
+GRANT SELECT ON Clinica.Procedimento TO 'role_clinica';
+GRANT SELECT ON Clinica.Medicamento TO 'role_clinica';
+GRANT SELECT ON Clinica.Ferramenta TO 'role_clinica';
+GRANT SELECT ON Clinica.Funcionário TO 'role_clinica';
+\end{lstlisting}
+
+\textbf{Clínica(role\_clinica)}: Corresponde aos médicos veterinários e enfermeiros. Pode consultar dados dos animais/donos/stock e são também capazes de inserir ou  atualizar episódios de emergência,intervenções,procedimentos,medicamentos administrados e utensílios usados.
+
+\begin{lstlisting}[style=sql, caption={Receção}, label={lst:receção_1}]
+GRANT SELECT, INSERT, UPDATE ON Clinica.Dono TO 'role_rececao';
+GRANT SELECT, INSERT, UPDATE ON Clinica.dono_telf TO 'role_rececao';
+GRANT SELECT, INSERT, UPDATE ON Clinica.Animal TO 'role_rececao';
+GRANT SELECT, INSERT, UPDATE ON Clinica.Episódio_de_emergencia TO 'role_rececao';
+GRANT SELECT ON Clinica.Funcionário TO 'role_rececao';
+\end{lstlisting}
+
+\textbf{Receção(role\_rececao)}: Corresponde aos recepcionistas.Pode criar,alterar registos de donos,contactos,animais e abrir episódios de emergência, não poderá porém alterar dados clínicos e nem gerir o armazém.
+
+\begin{lstlisting}[style=sql, caption={Armazém}, label={lst:armazem_1}]
+GRANT SELECT, INSERT, UPDATE, DELETE ON Clinica.Medicamento TO 'role_armazem';
+GRANT SELECT, INSERT, UPDATE, DELETE ON Clinica.Ferramenta TO 'role_armazem';
+GRANT SELECT ON Clinica.Intervencao_medicamento TO 'role_armazem';
+GRANT SELECT ON Clinica.intervencao_ferramenta TO 'role_armazem';
+\end{lstlisting}
+
+\textbf{Armazém(role\_armazem)}: corresponde aos técnicos/gestores do armazém. Tem permissão exclusiva para alterar a lista de medicamentos e ferramentas,respectivas validades e estado da ferramenta.Podem ainda visualizar medicamentos e ferramentas usadas em intervenções.
+
+\textbf{Criação de utilizadores}
+
+A criação de utilizadores foi feita com base na seguinte tabela (tabela 1) onde estão representados os diferentes funcionários do hospital veterinário Santos,
+
+
+%REVER: Ver como fica no PDF dps
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.5}
+  \begin{tabular}{|p{3cm}|p{7.2cm}|p{4.4cm}|}
+    \hline
+    \textbf{Nome} & \textbf{Categoria} & \textbf{Especialidade}\\
+    \hline
+    Francisco Pena & Diretor Clínico & - \\
+    \hline
+    Rosélia Carmim & Diretora Administrativa e Financeira & - \\
+    \hline
+    Rodolfo Cunha & Recursos Humanos e Operações & - \\
+    \hline
+    Tiago Mendes &  Médico & Ortopedia e Trauma \\
+    \hline
+    Miguel Costa & Médico & Anestesia \\
+    \hline
+    Sofia Ribeiro& Médico & Cardiovascular \\
+    \hline
+    Beatriz Almeida & Médico & Cuidados Intensivos \\
+    \hline
+    Duarte Ferreira & Enfermeiro & Triagem e Estabilização \\
+    \hline
+    Mariana Santos & Enfermeira & Triagem e Estabilização \\
+    \hline
+    João Sousa & Enfermeiro & Apoio Cirúrgico \\
+    \hline
+    Inês Pereira & Enfermeira & Apoio Cirúrgico \\
+    \hline
+    Ana Martins & Rececionista & Turno Diurno \\
+    \hline
+    Rui Oliveira & Rececionista & Turno Noturno\\
+    \hline
+    Afonso Maia & Tecnico & Armazém \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{lstlisting}[style=sql, caption={Gestão}, label={lst:gestao_2}]
+CREATE USER 'francisco.pena'@'localhost' IDENTIFIED BY 'Clinica1940!';
+CREATE USER 'roselia.carmim'@'localhost' IDENTIFIED BY 'Faturas#2027';
+CREATE USER 'rodolfo.cunha'@'localhost' IDENTIFIED BY 'Equipa@67';
+GRANT 'role_gestao' TO 'francisco.pena'@'localhost', 'roselia.carmim'@'localhost', 'rodolfo.cunha'@'localhost';
+SET DEFAULT ROLE 'role_gestao' TO 'francisco.pena'@'localhost', 'roselia.carmim'@'localhost', 'rodolfo.cunha'@'localhost';
+\end{lstlisting}
+
+\newpage
+
+\begin{lstlisting}[style=sql, caption={Clínica}, label={lst:clinica_2}]
+CREATE USER 'tiago.mendes'@'localhost' IDENTIFIED BY 'OrtoVet2026!';
+CREATE USER 'miguel.costa'@'localhost' IDENTIFIED BY 'Anestesia99!';
+CREATE USER 'sofia.ribeiro'@'localhost' IDENTIFIED BY 'CardioVet77#';
+CREATE USER 'beatriz.almeida'@'localhost' IDENTIFIED BY 'Triagem#Vet12';
+GRANT 'role_clinica' TO 'tiago.mendes'@'localhost', 'miguel.costa'@'localhost', 'sofia.ribeiro'@'localhost', 'beatriz.almeida'@'localhost';
+SET DEFAULT ROLE 'role_clinica' TO 'tiago.mendes'@'localhost', 'miguel.costa'@'localhost', 'sofia.ribeiro'@'localhost', 'beatriz.almeida'@'localhost';
+\end{lstlisting}
+
+\begin{lstlisting}[style=sql, caption={Receção}, label={lst:rececao_2}]
+CREATE USER 'ana.martins'@'localhost' IDENTIFIED BY 'RececaoDia1#';
+CREATE USER 'rui.oliveira'@'localhost' IDENTIFIED BY 'Rececao#Noite2';
+GRANT 'role_rececao' TO 'ana.martins'@'localhost', 'rui.oliveira'@'localhost';
+SET DEFAULT ROLE 'role_rececao' TO 'ana.martins'@'localhost', 'rui.oliveira'@'localhost';
+\end{lstlisting}
+
+\begin{lstlisting}[style=sql, caption={Armazém}, label={lst:armazem_2}]
+CREATE USER 'afonso.maia'@'localhost' IDENTIFIED BY 'Armazem#2026';
+GRANT 'role_armazem' TO 'afonso.maia'@'localhost';
+SET DEFAULT ROLE 'role_armazem' TO 'afonso.maia'@'localhost';
+\end{lstlisting}
+
+
+
+
+
+
 \section{Criação de Utilizadores da Base de Dados}
-\begin{instrucoes}
-[Definição dos utilizadores e respetivos privilégios de acesso. Considerar os
-utilizadores referidos na primeira parte do trabalho.]
-\end{instrucoes}
 
 \section{Povoamento da Base de Dados}
 \begin{instrucoes}
